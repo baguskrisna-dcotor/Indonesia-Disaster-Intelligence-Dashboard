@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Intelijen Bencana Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-navy': '#0f172a',
+                        'cyan': '#06b6d4',
+                        'blue-gradient': 'linear-gradient(135deg, #1e3a8a, #06b6d4)',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gradient-to-br from-dark-navy via-slate-900 to-slate-800 text-white min-h-screen">
+    <!-- Include Sidebar -->
+    {% include 'components/sidebar.html' %}
+
+    <!-- Main Content -->
+    <div class="lg:ml-64 main-content">
+        <!-- Hero Section -->
+        <section class="relative py-20 px-4 min-h-screen flex items-center">
+            <div class="max-w-7xl mx-auto text-center animate-fade-in">
+                <div class="glass-effect rounded-2xl p-8 md:p-12 neon-glow">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-cyan via-blue-400 to-purple-400 bg-clip-text text-transparent animate-slide-up">
+                        Dasbor Intelijen Bencana Indonesia
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-12 text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                        Analitik canggih bertenaga AI untuk data bencana alam Indonesia 2010–2024.
+                        Wawasan prediktif menggunakan pembelajaran mesin untuk manajemen dan perencanaan bencana.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="/dashboard" class="btn-primary text-lg px-8 py-4 inline-flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                            Jelajahi Dashboard
+                        </a>
+                        <a href="/analysis" class="btn-secondary text-lg px-8 py-4 inline-flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                            Analisis AI
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="py-16 px-4 -mt-32 relative z-10">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="glass-effect rounded-xl p-6 hover-lift animate-on-scroll neon-glow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-cyan/20 rounded-lg">
+                                <svg class="w-8 h-8 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                            </div>
+                            <span class="text-cyan/60 text-sm font-medium">Total</span>
+                        </div>
+                        <h3 class="stat-counter text-3xl font-bold text-cyan mb-2" data-target="{{ stats.total_bencana }}">0</h3>
+                        <p class="text-gray-300 text-sm">Natural Disasters</p>
+                        <div class="mt-2 w-full bg-cyan/20 rounded-full h-2">
+                            <div class="bg-cyan h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-xl p-6 hover-lift animate-on-scroll">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-blue-500/20 rounded-lg">
+                                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                </svg>
+                            </div>
+                            <span class="text-blue-400/60 text-sm font-medium">Jenis</span>
+                        </div>
+                        <h3 class="stat-counter text-3xl font-bold text-blue-400 mb-2" data-target="{{ stats.total_jenis }}">0</h3>
+                        <p class="text-gray-300 text-sm">Kategori Bencana</p>
+                        <div class="mt-2 w-full bg-blue-400/20 rounded-full h-2">
+                            <div class="bg-blue-400 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-xl p-6 hover-lift animate-on-scroll">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-purple-500/20 rounded-lg">
+                                <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-purple-400/60 text-sm font-medium">Periode</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-purple-400 mb-2">{{ stats.tahun_data }}</h3>
+                        <p class="text-gray-300 text-sm">Cakupan Data</p>
+                        <div class="mt-2 w-full bg-purple-400/20 rounded-full h-2">
+                            <div class="bg-purple-400 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-xl p-6 hover-lift animate-on-scroll">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-green-500/20 rounded-lg">
+                                <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <span class="text-green-400/60 text-sm font-medium">Prediksi AI</span>
+                        </div>
+                        <h3 class="stat-counter text-3xl font-bold text-green-400 mb-2" data-target="{{ stats.prediksi_2025 }}">0</h3>
+                        <p class="text-gray-300 text-sm">Ramalan 2025</p>
+                        <div class="mt-2 w-full bg-green-400/20 rounded-full h-2">
+                            <div class="bg-green-400 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Preview -->
+        <section class="py-16 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-effect rounded-2xl p-8 md:p-12 text-center animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8 bg-gradient-to-r from-cyan to-blue-400 bg-clip-text text-transparent">
+                        Analitik Bencana Berbasis AI
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-cyan/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Visualisasi Interaktif</h3>
+                            <p class="text-gray-300">Jelajahi tren bencana dengan grafik Plotly dinamis dan filter waktu nyata.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Prediksi Machine Learning</h3>
+                            <p class="text-gray-300">Ramalan berbasis AI untuk tren bencana 2025 menggunakan model Regresi Linear.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Ekspor Data</h3>
+                            <p class="text-gray-300">Unduh data dan grafik yang diproses untuk analisis dan pelaporan lebih lanjut.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Timeline Section -->
+        <section id="timeline" class="py-20 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-cyan via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                        Linimasa Pengembangan Proyek
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Dari pengumpulan data hingga prediksi berbasis AI: perjalanan lengkap dalam intelijen bencana.
+                    </p>
+                </div>
+
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-cyan via-blue-400 to-purple-400 h-full rounded-full"></div>
+
+                    <div class="space-y-12">
+                        <!-- Dataset Collection -->
+                        <div class="flex items-center animate-on-scroll">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="glass-effect rounded-xl p-6 hover-lift">
+                                    <div class="flex items-center justify-end mb-4">
+                                        <div class="w-12 h-12 bg-cyan/20 rounded-full flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-cyan">Dataset Collection</h3>
+                                            <p class="text-gray-400">2010-2024</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300">Gathering comprehensive Indonesian natural disaster data from reliable sources, ensuring data quality and completeness.</p>
+                                </div>
+                            </div>
+                            <div class="w-4 h-4 bg-cyan rounded-full border-4 border-dark-navy absolute left-1/2 transform -translate-x-1/2 z-10"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- Data Cleaning -->
+                        <div class="flex items-center animate-on-scroll">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="w-4 h-4 bg-blue-400 rounded-full border-4 border-dark-navy absolute left-1/2 transform -translate-x-1/2 z-10"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="glass-effect rounded-xl p-6 hover-lift">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-12 h-12 bg-blue-400/20 rounded-full flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-blue-400">Pembersihan Data</h3>
+                                            <p class="text-gray-400">Prapemrosesan</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300">Menghapus pencilan, menangani nilai hilang, dan menyiapkan data untuk analisis machine learning.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Analysis -->
+                        <div class="flex items-center animate-on-scroll">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="glass-effect rounded-xl p-6 hover-lift">
+                                    <div class="flex items-center justify-end mb-4">
+                                        <div class="w-12 h-12 bg-purple-400/20 rounded-full flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-purple-400">Analisis Data</h3>
+                                            <p class="text-gray-400">Analisis Eksplorasi</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300">Menjelajahi pola, tren, dan korelasi dalam data bencana menggunakan metode statistik dan visualisasi.</p>
+                                </div>
+                            </div>
+                            <div class="w-4 h-4 bg-purple-400 rounded-full border-4 border-dark-navy absolute left-1/2 transform -translate-x-1/2 z-10"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- Machine Learning -->
+                        <div class="flex items-center animate-on-scroll">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="w-4 h-4 bg-green-400 rounded-full border-4 border-dark-navy absolute left-1/2 transform -translate-x-1/2 z-10"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="glass-effect rounded-xl p-6 hover-lift">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-12 h-12 bg-green-400/20 rounded-full flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-green-400">Machine Learning</h3>
+                                            <p class="text-gray-400">Pelatihan Model</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300">Melatih model Regresi Linear untuk memprediksi tren bencana masa depan dan memvalidasi metrik kinerja.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prediction -->
+                        <div class="flex items-center animate-on-scroll">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="glass-effect rounded-xl p-6 hover-lift">
+                                    <div class="flex items-center justify-end mb-4">
+                                        <div class="w-12 h-12 bg-orange-400/20 rounded-full flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-orange-400">Prediksi AI</h3>
+                                            <p class="text-gray-400">Pembuatan Ramalan</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300">Menghasilkan prediksi cerdas untuk tren bencana 2025 menggunakan model ML terlatih.</p>
+                                </div>
+                            </div>
+                            <div class="w-4 h-4 bg-orange-400 rounded-full border-4 border-dark-navy absolute left-1/2 transform -translate-x-1/2 z-10"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- Dashboard Visualization -->
+                        <div class="flex items-center animate-on-scroll">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="w-4 h-4 bg-pink-400 rounded-full border-4 border-dark-navy absolute left-1/2 transform -translate-x-1/2 z-10"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="glass-effect rounded-xl p-6 hover-lift">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-12 h-12 bg-pink-400/20 rounded-full flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-pink-400">Visualisasi Dashboard</h3>
+                                            <p class="text-gray-400">Platform Interaktif</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300">Membangun dasbor web interaktif dengan UI/UX modern untuk eksplorasi data dan wawasan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievement Highlights -->
+        <section id="achievements" class="py-20 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-cyan via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                        Pencapaian Proyek
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Metrik utama dan sorotan dari platform intelijen bencana yang komprehensif ini.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="glass-effect rounded-xl p-6 text-center hover-lift animate-on-scroll achievement-card">
+                        <div class="w-16 h-16 bg-gradient-to-br from-cyan/20 to-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-cyan mb-2">{{ stats.tahun_data }}</h3>
+                        <p class="text-gray-300 text-sm">Years of Data Coverage</p>
+                        <div class="mt-4 w-full bg-cyan/20 rounded-full h-2">
+                            <div class="bg-cyan h-2 rounded-full animate-pulse" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-xl p-6 text-center hover-lift animate-on-scroll achievement-card">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-400/20 to-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-blue-400 mb-2">{{ stats.total_jenis }}</h3>
+                        <p class="text-gray-300 text-sm">Kategori Bencana Dianalisis</p>
+                        <div class="mt-4 w-full bg-blue-400/20 rounded-full h-2">
+                            <div class="bg-blue-400 h-2 rounded-full animate-pulse" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-xl p-6 text-center hover-lift animate-on-scroll achievement-card">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-400/20 to-teal-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-green-400 mb-2">Ditenagai AI</h3>
+                        <p class="text-gray-300 text-sm">Prediksi Machine Learning</p>
+                        <div class="mt-4 w-full bg-green-400/20 rounded-full h-2">
+                            <div class="bg-green-400 h-2 rounded-full animate-pulse" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-xl p-6 text-center hover-lift animate-on-scroll achievement-card">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-400/20 to-pink-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-purple-400 mb-2">Interactive</h3>
+                        <p class="text-gray-300 text-sm">Dasbor Analitik Responsif</p>
+                        <div class="mt-4 w-full bg-purple-400/20 rounded-full h-2">
+                            <div class="bg-purple-400 h-2 rounded-full animate-pulse" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Include About Section -->
+        {% include 'components/about.html' %}
+
+        <!-- Include Tech Stack Section -->
+        {% include 'components/techstack.html' %}
+
+        <!-- Include Footer -->
+        {% include 'components/footer.html' %}

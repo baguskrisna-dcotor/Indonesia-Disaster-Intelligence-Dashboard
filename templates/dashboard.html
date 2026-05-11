@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor - Indonesia Disaster Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-navy': '#0f172a',
+                        'cyan': '#06b6d4',
+                        'blue-gradient': 'linear-gradient(135deg, #1e3a8a, #06b6d4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gradient-to-br from-dark-navy via-slate-900 to-slate-800 text-white min-h-screen">
+    <!-- Include Sidebar -->
+    {% include 'components/sidebar.html' %}
+
+    <!-- Main Content -->
+    <div class="lg:ml-64 main-content">
+        <!-- Header -->
+        <header class="bg-black/20 backdrop-blur-md border-b border-cyan/20 px-4 py-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold text-cyan mb-2">Dasbor Analitik</h1>
+                        <p class="text-gray-300">Visualisasi dan analisis data bencana interaktif</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <button id="download-csv" class="btn-secondary inline-flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                            Unduh CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Charts Section -->
+        <section class="py-8 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="chart-container rounded-xl p-6 animate-on-scroll">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-cyan">Total Bencana per Tahun</h3>
+                            <button class="download-png btn-secondary text-sm px-3 py-1" data-chart="line-chart">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="line-chart">{{ line_chart|safe }}</div>
+                    </div>
+
+                    <div class="chart-container rounded-xl p-6 animate-on-scroll">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-cyan">Distribusi Bencana</h3>
+                            <button class="download-png btn-secondary text-sm px-3 py-1" data-chart="pie-chart">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="pie-chart">{{ pie_chart|safe }}</div>
+                    </div>
+
+                    <div class="chart-container rounded-xl p-6 animate-on-scroll">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-cyan">Jenis Bencana Teratas</h3>
+                            <button class="download-png btn-secondary text-sm px-3 py-1" data-chart="bar-chart">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="bar-chart">{{ bar_chart|safe }}</div>
+                    </div>
+
+                    <div class="chart-container rounded-xl p-6 animate-on-scroll">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-cyan">Distribusi Tahunan</h3>
+                            <button class="download-png btn-secondary text-sm px-3 py-1" data-chart="box-chart">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="box-chart">{{ box_chart|safe }}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Table Section -->
+        <section class="py-8 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-effect rounded-xl p-6 animate-on-scroll">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-cyan mb-4 md:mb-0">Penjelajah Data Bencana</h2>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="search" placeholder="Cari bencana..." class="form-input px-4 py-2 text-sm">
+                            <select id="year-filter" class="form-select px-4 py-2 text-sm">
+                                <option value="">Semua Tahun</option>
+                            </select>
+                            <select id="type-filter" class="form-select px-4 py-2 text-sm">
+                                <option value="">Semua Jenis</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="data-table">
+                        <div class="overflow-x-auto">
+                            <table id="data-table" class="w-full">
+                                <thead>
+                                    <tr>
+                                        <th class="px-6 py-4 text-left font-semibold">Jenis Bencana</th>
+                                        <th class="px-6 py-4 text-left font-semibold">Tahun</th>
+                                        <th class="px-6 py-4 text-left font-semibold">Jumlah</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body">
+                                    <!-- Data will be populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-sm text-gray-400 text-center">
+                        Menampilkan <span id="showing-count">0</span> dari <span id="total-count">0</span> catatan
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Make data available globally for dashboard.js
+        window.dashboardData = {{ data_json|safe }};
+    </script>
+
+    <script>
+        const data = {{ data_json|safe }};
+        let filteredData = [...data];
+
+        // Populate filters
+        const years = [...new Set(data.map(item => item.Tahun))].sort((a, b) => b - a);
+        const types = [...new Set(data.map(item => item['JENIS BENCANA']))].sort();
+
+        const yearFilter = document.getElementById('year-filter');
+        years.forEach(year => {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            yearFilter.appendChild(option);
+        });
+
+        const typeFilter = document.getElementById('type-filter');
+        types.forEach(type => {
+            const option = document.createElement('option');
+            option.value = type;
+            option.textContent = type;
+            typeFilter.appendChild(option);
+        });
+
+        // Render table
+        function renderTable(data) {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+
+            const startIndex = 0;
+            const endIndex = Math.min(data.length, 100); // Limit to 100 rows for performance
+            const displayData = data.slice(startIndex, endIndex);
+
+            displayData.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-cyan/5 transition-colors duration-200';
+                row.innerHTML = `
+                    <td class="px-6 py-4">${item['JENIS BENCANA']}</td>
+                    <td class="px-6 py-4">${item.Tahun}</td>
+                    <td class="px-6 py-4 font-semibold text-cyan">${item.Jumlah.toLocaleString()}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('showing-count').textContent = displayData.length;
+            document.getElementById('total-count').textContent = data.length;
+        }
+
+        // Filter function
+        function filterData() {
+            const search = document.getElementById('search').value.toLowerCase();
+            const year = document.getElementById('year-filter').value;
+            const type = document.getElementById('type-filter').value;
+
+            filteredData = data.filter(item => {
+                const matchesSearch = item['JENIS BENCANA'].toLowerCase().includes(search) ||
+                                    item.Tahun.toString().includes(search) ||
+                                    item.Jumlah.toString().includes(search);
+                const matchesYear = !year || item.Tahun == year;
+                const matchesType = !type || item['JENIS BENCANA'] === type;
+                return matchesSearch && matchesYear && matchesType;
+            });
+            renderTable(filteredData);
+        }
+
+        // Event listeners
+        document.getElementById('search').addEventListener('input', filterData);
+        document.getElementById('year-filter').addEventListener('change', filterData);
+        document.getElementById('type-filter').addEventListener('change', filterData);
+
+        // Initial render
+        renderTable(data);
+    </script>
+
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+</body>
+</html>
