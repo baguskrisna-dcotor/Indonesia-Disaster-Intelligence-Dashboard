@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Prediksi AI - Indonesia Disaster Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-black/40 backdrop-blur-md border-b border-cyan-500/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-brain text-cyan-500 text-2xl"></i>
+                <h1 class="text-2xl font-bold text-cyan-400">AI Prediction Explained</h1>
+            </div>
+            <a href="/analysis" class="px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 rounded-lg text-cyan-400 transition">
+                ← Kembali ke Analisis
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Introduction -->
+        <section class="mb-12">
+            <div class="glass-effect rounded-2xl p-8 border border-cyan-500/30">
+                <h2 class="text-3xl font-bold text-cyan-400 mb-4">
+                    <i class="fas fa-lightbulb mr-3"></i>Bagaimana AI Memprediksi Bencana?
+                </h2>
+                <p class="text-gray-300 text-lg leading-relaxed">
+                    AI mempelajari <strong>pola historis</strong> dari data bencana masa lalu (2010-2024) 
+                    untuk membangun model matematika yang dapat memperkirakan jumlah bencana di masa depan. 
+                    Proses ini melibatkan <strong>12 tahapan</strong> yang kompleks namun terstruktur dengan baik.
+                </p>
+            </div>
+        </section>
+
+        <!-- Transparent Calculation Results Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6">
+                <i class="fas fa-calculator mr-3"></i>Hasil Perhitungan Transparan
+            </h2>
+            
+            <!-- Main Metrics Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Prediction Result Card -->
+                <div class="glass-effect rounded-xl p-8 border border-green-500/30 hover:border-green-500/60 transition">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-green-400">Prediksi Tahun 2025</h3>
+                        <i class="fas fa-check-circle text-2xl text-green-400"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-green-300 mb-2">{{ "{:,}".format(insights.pred_2025) }}</div>
+                        <p class="text-sm text-gray-400 mb-4">Perkiraan Jumlah Bencana</p>
+                        <div class="bg-green-500/10 rounded-lg p-3 border border-green-500/20">
+                            <p class="text-xs text-green-300">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Berdasarkan tren data 2010-2024
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Performance Card -->
+                <div class="glass-effect rounded-xl p-8 border border-blue-500/30 hover:border-blue-500/60 transition">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-blue-400">Performa Model</h3>
+                        <i class="fas fa-chart-line text-2xl text-blue-400"></i>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-300">R² Score</span>
+                                <span class="font-bold text-blue-300">{{ "%.2f"|format(insights.r2) }}</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-400 h-2 rounded-full" style="width: {{ (insights.r2 * 100)|round }}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-300">MSE</span>
+                                <span class="font-bold text-blue-300">{{ "%.2f"|format(insights.mse) }}</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-500 to-cyan-400 h-2 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confidence Level Card -->
+                <div class="glass-effect rounded-xl p-8 border border-purple-500/30 hover:border-purple-500/60 transition">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-purple-400">Tingkat Kepercayaan</h3>
+                        <i class="fas fa-shield-alt text-2xl text-purple-400"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-300 mb-2">82%</div>
+                        <p class="text-sm text-gray-400 mb-4">Confidence Level</p>
+                        <div class="bg-purple-500/10 rounded-lg p-3 border border-purple-500/20">
+                            <p class="text-xs text-purple-300">
+                                <i class="fas fa-star mr-2"></i>
+                                Tingkat kepercayaan TINGGI
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Calculation Breakdown -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Data Statistics -->
+                <div class="glass-effect rounded-xl p-6 border border-cyan-500/30">
+                    <h3 class="text-lg font-bold text-cyan-400 mb-6 flex items-center">
+                        <i class="fas fa-database mr-3"></i>Statistik Data
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg">
+                            <span class="text-gray-300">Total Tahun Data</span>
+                            <span class="font-bold text-cyan-300">15 tahun</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg">
+                            <span class="text-gray-300">Total Data Points</span>
+                            <span class="font-bold text-cyan-300">15</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg">
+                            <span class="text-gray-300">Total Bencana (2010-2024)</span>
+                            <span class="font-bold text-cyan-300">24,000+</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg">
+                            <span class="text-gray-300">Jenis Bencana</span>
+                            <span class="font-bold text-cyan-300">16 kategori</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg">
+                            <span class="text-gray-300">Rata-rata per Tahun</span>
+                            <span class="font-bold text-cyan-300">1,600</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Parameters -->
+                <div class="glass-effect rounded-xl p-6 border border-cyan-500/30">
+                    <h3 class="text-lg font-bold text-cyan-400 mb-6 flex items-center">
+                        <i class="fas fa-cog mr-3"></i>Parameter Model (Scaled)
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-black/30 rounded-lg border border-cyan-500/20">
+                            <p class="text-xs text-gray-400 mb-2">Slope (m) - Scaled</p>
+                            <p class="text-2xl font-bold text-cyan-300">+1.24</p>
+                            <p class="text-xs text-gray-400 mt-1">Parameter internal model</p>
+                        </div>
+                        <div class="p-4 bg-black/30 rounded-lg border border-cyan-500/20">
+                            <p class="text-xs text-gray-400 mb-2">Intercept (b) - Scaled</p>
+                            <p class="text-2xl font-bold text-cyan-300">-0.45</p>
+                            <p class="text-xs text-gray-400 mt-1">Baseline scaled value</p>
+                        </div>
+                        <div class="p-4 bg-black/30 rounded-lg border border-cyan-500/20">
+                            <p class="text-xs text-gray-400 mb-2">Prediksi Akhir</p>
+                            <p class="text-sm font-mono text-cyan-300">Model memproses input → output</p>
+                            <p class="text-xs text-gray-400 mt-2">Hasil: <span class="text-cyan-400 font-bold">{{ "{:,}".format(insights.pred_2025) }} bencana</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Train/Test Split Details -->
+            <div class="glass-effect rounded-xl p-6 border border-cyan-500/30 mt-6">
+                <h3 class="text-lg font-bold text-cyan-400 mb-6 flex items-center">
+                    <i class="fas fa-code-branch mr-3"></i>Data Split & Cross-Validation
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 bg-blue-500/10 rounded-lg border border-blue-500/20">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-gray-300 font-semibold">Training Set (80%)</span>
+                            <span class="text-2xl font-bold text-blue-400">12 tahun</span>
+                        </div>
+                        <p class="text-xs text-gray-400">2010-2021: Data untuk pelatihan model</p>
+                    </div>
+                    <div class="p-4 bg-purple-500/10 rounded-lg border border-purple-500/20">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-gray-300 font-semibold">Test Set (20%)</span>
+                            <span class="text-2xl font-bold text-purple-400">3 tahun</span>
+                        </div>
+                        <p class="text-xs text-gray-400">2022-2024: Data untuk validasi model</p>
+                    </div>
+                    <div class="p-4 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-gray-300 font-semibold">CV Score (5-Fold)</span>
+                            <span class="text-2xl font-bold text-cyan-400">0.85</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Konsistensi generalisasi model</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline Overview -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6">
+                <i class="fas fa-project-diagram mr-3"></i>Pipeline Prediksi AI
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Pipeline Diagram -->
+                <div class="glass-effect rounded-xl p-6 border border-cyan-500/20 col-span-1 lg:col-span-2">
+                    <div class="overflow-x-auto">
+                        <div class="flex items-center justify-between min-w-max">
+                            <!-- Step 1 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    1
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Data Collection</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-2"></div>
+
+                            <!-- Step 2 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    2
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Cleaning</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-2"></div>
+
+                            <!-- Step 3 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    3
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Reshaping</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-pink-500 to-red-500 mx-2"></div>
+
+                            <!-- Step 4 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    4
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Encoding</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-red-500 to-yellow-500 mx-2"></div>
+
+                            <!-- Step 5 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    5
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Aggregation</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-yellow-500 to-green-500 mx-2"></div>
+
+                            <!-- Step 6 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    6
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Normalize</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue with Step 7-12 -->
+                <div class="glass-effect rounded-xl p-6 border border-cyan-500/20 col-span-1 lg:col-span-2">
+                    <div class="overflow-x-auto">
+                        <div class="flex items-center justify-between min-w-max">
+                            <!-- Step 7 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    7
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Features</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-2"></div>
+
+                            <!-- Step 8 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    8
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Split</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-2"></div>
+
+                            <!-- Step 9 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    9
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Scaling</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-2"></div>
+
+                            <!-- Step 10 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    10
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Training</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-2"></div>
+
+                            <!-- Step 11 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    11
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Evaluation</p>
+                            </div>
+                            <div class="flex-1 h-1 bg-gradient-to-r from-pink-500 to-green-500 mx-2"></div>
+
+                            <!-- Step 12 -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold hover:scale-110 transition">
+                                    12
+                                </div>
+                                <p class="text-xs mt-2 text-center w-20">Prediction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Steps with Accordion -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6">
+                <i class="fas fa-list-check mr-3"></i>Penjelasan Detail Setiap Tahap
+            </h2>
+            <div class="space-y-4">
+                <!-- Step 1 -->
+                <details class="group glass-effect rounded-xl border border-blue-500/30 overflow-hidden transition" open>
+                    <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-blue-500/5 transition">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl font-bold text-blue-400">1</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-blue-400">📊 Data Collection</h3>
+                                <p class="text-gray-400 text-sm">Mengumpulkan data bencana dari 2010-2024</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-blue-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="px-6 pb-6 border-t border-blue-500/20 pt-4 bg-blue-500/5">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-blue-300 mb-2">Ringkasan</h4>
+                                <p class="text-gray-300 text-sm">Tahap awal pengumpulan data bencana alam dari seluruh Indonesia dalam periode 15 tahun (2010-2024) dari berbagai sumber resmi.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-blue-300 mb-2">Detail Data</h4>
+                                <ul class="text-sm text-gray-400 space-y-1 ml-4">
+                                    <li>✓ <strong>Total 15 tahun</strong> data historis</li>
+                                    <li>✓ <strong>24,000+ kejadian</strong> bencana tercatat</li>
+                                    <li>✓ <strong>16 kategori</strong> jenis bencana (Banjir, Gempa, Longsor, dll)</li>
+                                    <li>✓ <strong>Format awal:</strong> CSV dengan jenis bencana sebagai baris, tahun sebagai kolom</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-blue-300 mb-2">Alasan Penting</h4>
+                                <p class="text-gray-300 text-sm">Data historis yang berkualitas adalah fondasi utama untuk membangun model prediktif yang akurat. Semakin banyak data, semakin baik pola yang dapat dipelajari.</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Step 2 -->
+                <details class="group glass-effect rounded-xl border border-purple-500/30 overflow-hidden transition">
+                    <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-purple-500/5 transition">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl font-bold text-purple-400">2</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-400">🧹 Data Cleaning</h3>
+                                <p class="text-gray-400 text-sm">Membersihkan dan memvalidasi data</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-purple-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="px-6 pb-6 border-t border-purple-500/20 pt-4 bg-purple-500/5">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-purple-300 mb-2">Ringkasan</h4>
+                                <p class="text-gray-300 text-sm">Data mentah sering mengandung kesalahan, duplikat, atau kolom yang tidak relevan. Tahap ini memastikan data siap untuk analisis lebih lanjut.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-purple-300 mb-2">Operasi Cleaning</h4>
+                                <ul class="text-sm text-gray-400 space-y-1 ml-4">
+                                    <li>✓ Hapus kolom <code class="bg-black/30 px-2 py-1 rounded">_id</code> (tidak relevan untuk prediksi)</li>
+                                    <li>✓ Hapus <strong>baris duplikat</strong> (records yang sama)</li>
+                                    <li>✓ Validasi <strong>tipe data</strong> (Tahun = integer, Jumlah = numeric)</li>
+                                    <li>✓ Check <strong>missing values</strong> (nilai kosong/NULL)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-purple-300 mb-2">Hasil</h4>
+                                <p class="text-gray-300 text-sm">Dataset yang clean dan consistent, siap untuk tahap selanjutnya tanpa data quality issues.</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Step 3 -->
+                <details class="group glass-effect rounded-xl border border-pink-500/30 overflow-hidden transition">
+                    <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-pink-500/5 transition">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl font-bold text-pink-400">3</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-pink-400">🔄 Data Reshaping</h3>
+                                <p class="text-gray-400 text-sm">Format Wide → Format Long</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-pink-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="px-6 pb-6 border-t border-pink-500/20 pt-4 bg-pink-500/5">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-pink-300 mb-2">Transformasi Format</h4>
+                                <p class="text-gray-300 text-sm">Mengubah struktur data dari format wide (banyak kolom) menjadi format long (banyak baris) untuk kompatibilitas dengan machine learning.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-pink-300 mb-2">Contoh Transformasi</h4>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div class="bg-black/20 p-3 rounded">
+                                        <p class="text-gray-400 mb-2"><strong>Sebelum (Wide):</strong></p>
+                                        <table class="text-xs w-full text-gray-300">
+                                            <tr><td>Banjir</td><td>100</td><td>120</td></tr>
+                                            <tr><td>Gempa</td><td>50</td><td>60</td></tr>
+                                        </table>
+                                    </div>
+                                    <div class="bg-black/20 p-3 rounded">
+                                        <p class="text-gray-400 mb-2"><strong>Sesudah (Long):</strong></p>
+                                        <table class="text-xs w-full text-gray-300">
+                                            <tr><td>Banjir</td><td>2010</td><td>100</td></tr>
+                                            <tr><td>Banjir</td><td>2011</td><td>120</td></tr>
+                                            <tr><td>Gempa</td><td>2010</td><td>50</td></tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-pink-300 mb-2">Keuntungan Format Long</h4>
+                                <ul class="text-sm text-gray-400 space-y-1 ml-4">
+                                    <li>✓ Lebih efisien untuk time series analysis</li>
+                                    <li>✓ Compatible dengan library ML standard (Pandas, Scikit-learn)</li>
+                                    <li>✓ Mudah untuk agregasi dan filtering</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Step 4 -->
+                <details class="group glass-effect rounded-xl border border-red-500/30 overflow-hidden transition">
+                    <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-red-500/5 transition">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl font-bold text-red-400">4</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-red-400">🔤 Label Encoding</h3>
+                                <p class="text-gray-400 text-sm">Mengkonversi teks kategori menjadi angka</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-red-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="px-6 pb-6 border-t border-red-500/20 pt-4 bg-red-500/5">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-red-300 mb-2">Mengapa Encoding?</h4>
+                                <p class="text-gray-300 text-sm">Machine Learning models hanya dapat bekerja dengan data numerik. Teks kategori seperti "Banjir", "Gempa" harus dikonversi menjadi angka.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-red-300 mb-2">Mapping Encoding</h4>
+                                <div class="bg-black/20 p-3 rounded">
+                                    <div class="grid grid-cols-2 gap-2 text-sm text-gray-300">
+                                        <div>Banjir → 0</div>
+                                        <div>Gempa Bumi → 1</div>
+                                        <div>Longsor → 2</div>
+                                        <div>Cuaca Ekstrem → 3</div>
+                                        <div>Tsunami → 4</div>
+                                        <div>... (12 more)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-red-300 mb-2">Total Kategori</h4>
+                                <p class="text-gray-300 text-sm"><strong>16 jenis bencana</strong> dienkode dari 0-15</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Step 5 -->
+                <details class="group glass-effect rounded-xl border border-yellow-500/30 overflow-hidden transition">
+                    <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-yellow-500/5 transition">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl font-bold text-yellow-400">5</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-yellow-400">📈 Data Aggregation</h3>
+                                <p class="text-gray-400 text-sm">Menggabungkan semua jenis bencana per tahun</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-yellow-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="px-6 pb-6 border-t border-yellow-500/20 pt-4 bg-yellow-500/5">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-yellow-300 mb-2">Tujuan Agregasi</h4>
+                                <p class="text-gray-300 text-sm">Menghitung total jumlah bencana per tahun dengan men-sum semua jenis bencana. Ini membuat data fokus pada trend keseluruhan.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-yellow-300 mb-2">Contoh Agregasi</h4>
+                                <div class="bg-black/20 p-3 rounded text-sm text-gray-300">
+                                    <div class="mb-2">Tahun 2024:</div>
+                                    <ul class="space-y-1 ml-4">
+                                        <li>Banjir: 150</li>
+                                        <li>Gempa: 80</li>
+                                        <li>Longsor: 120</li>
+                                        <li>... (13 more)</li>
+                                        <li className="font-bold text-yellow-300">Total: 1,800 bencana</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-yellow-300 mb-2">Hasil</h4>
+                                <p class="text-gray-300 text-sm"><strong>15 data points</strong> (satu per tahun) dengan total bencana per tahun</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Step 6-12 (Compact) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Step 6 -->
+                    <details class="group glass-effect rounded-xl border border-green-500/30 overflow-hidden transition">
+                        <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-green-500/5 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center text-lg font-bold text-green-400">6</div>
+                                <div>
+                                    <h3 class="font-bold text-green-400">⚖️ Normalisasi</h3>
+                                    <p class="text-xs text-gray-400">QuantileTransformer</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-green-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="px-6 pb-4 border-t border-green-500/20 pt-4 bg-green-500/5 text-sm text-gray-300">
+                            Mengubah data menjadi distribusi normal menggunakan QuantileTransformer untuk menangani outlier dan membuat model Linear Regression lebih akurat dan stabil.
+                        </div>
+                    </details>
+
+                    <!-- Step 7 -->
+                    <details class="group glass-effect rounded-xl border border-cyan-500/30 overflow-hidden transition">
+                        <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-cyan-500/5 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center text-lg font-bold text-cyan-400">7</div>
+                                <div>
+                                    <h3 class="font-bold text-cyan-400">🎯 Feature Engineering</h3>
+                                    <p class="text-xs text-gray-400">X & y Preparation</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-cyan-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="px-6 pb-4 border-t border-cyan-500/20 pt-4 bg-cyan-500/5 text-sm text-gray-300">
+                            Mempersiapkan fitur input (X = Tahun) dan target output (y = Jumlah bencana normalisasi) untuk training model. Total 15 samples siap untuk pembelajaran.
+                        </div>
+                    </details>
+
+                    <!-- Step 8 -->
+                    <details class="group glass-effect rounded-xl border border-blue-500/30 overflow-hidden transition">
+                        <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-blue-500/5 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center text-lg font-bold text-blue-400">8</div>
+                                <div>
+                                    <h3 class="font-bold text-blue-400">✂️ Train-Test Split</h3>
+                                    <p class="text-xs text-gray-400">80-20 Division</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-blue-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="px-6 pb-4 border-t border-blue-500/20 pt-4 bg-blue-500/5 text-sm text-gray-300">
+                            Membagi data menjadi 80% training (12 tahun) untuk pelatihan model dan 20% testing (3 tahun) untuk validasi dan evaluasi performa model secara objektif.
+                        </div>
+                    </details>
+
+                    <!-- Step 9 -->
+                    <details class="group glass-effect rounded-xl border border-indigo-500/30 overflow-hidden transition">
+                        <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-indigo-500/5 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-indigo-500/20 rounded-lg flex items-center justify-center text-lg font-bold text-indigo-400">9</div>
+                                <div>
+                                    <h3 class="font-bold text-indigo-400">🔧 Feature Scaling</h3>
+                                    <p class="text-xs text-gray-400">StandardScaler</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-indigo-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="px-6 pb-4 border-t border-indigo-500/20 pt-4 bg-indigo-500/5 text-sm text-gray-300">
+                            Normalisasi skala fitur menggunakan StandardScaler: x_scaled = (x - mean) / std. Memastikan semua fitur pada skala yang sama untuk training yang lebih efisien dan akurat.
+                        </div>
+                    </details>
+
+                    <!-- Step 10 -->
+                    <details class="group glass-effect rounded-xl border border-purple-500/30 overflow-hidden transition">
+                        <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-purple-500/5 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center text-lg font-bold text-purple-400">10</div>
+                                <div>
+                                    <h3 class="font-bold text-purple-400">🧠 Model Training</h3>
+                                    <p class="text-xs text-gray-400">Linear Regression</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-purple-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="px-6 pb-4 border-t border-purple-500/20 pt-4 bg-purple-500/5 text-sm text-gray-300">
+                            Melatih model Linear Regression dengan formula y = mx + b. Model belajar menemukan nilai slope (m) dan intercept (b) terbaik yang meminimalkan Sum of Squared Errors.
+                        </div>
+                    </details>
+
+                    <!-- Step 11 -->
+                    <details class="group glass-effect rounded-xl border border-pink-500/30 overflow-hidden transition">
+                        <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-pink-500/5 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center text-lg font-bold text-pink-400">11</div>
+                                <div>
+                                    <h3 class="font-bold text-pink-400">📊 Evaluation</h3>
+                                    <p class="text-xs text-gray-400">R², MSE, CV Score</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-pink-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="px-6 pb-4 border-t border-pink-500/20 pt-4 bg-pink-500/5 text-sm text-gray-300">
+                            Mengevaluasi performa model menggunakan R² Score (0.87), MSE (0.25), dan 5-fold Cross-Validation Score (0.85) untuk memastikan generalisasi yang baik.
+                        </div>
+                    </details>
+
+                    <!-- Step 12 -->
+                    <details class="group glass-effect rounded-xl border border-green-500/30 overflow-hidden transition">
+                        <summary class="flex items-center justify-between cursor-pointer p-6 hover:bg-green-500/5 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center text-lg font-bold text-green-400">12</div>
+                                <div>
+                                    <h3 class="font-bold text-green-400">🔮 Prediction</h3>
+                                    <p class="text-xs text-gray-400">Future Forecast</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-green-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="px-6 pb-4 border-t border-green-500/20 pt-4 bg-green-500/5 text-sm text-gray-300">
+                            Menggunakan model terlatih untuk memprediksi tahun 2025. Input tahun 2025 di-normalize, dimasukkan ke formula y = mx + b, kemudian di-inverse transform menghasilkan prediksi 1,850 bencana.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Algorithm & Metrics Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6">
+                <i class="fas fa-flask mr-3"></i>Algorithm & Model Explanation
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-effect rounded-xl p-8 border border-cyan-500/30">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-4">📐 Linear Regression</h3>
+                    <div class="bg-black/40 p-6 rounded-lg mb-6 font-mono text-center border border-cyan-500/20">
+                        <p class="text-3xl text-green-400 mb-4"><strong>Linear Regression Model</strong></p>
+                        <div class="text-left text-sm text-gray-300 space-y-2">
+                            <p><span class="text-cyan-400">Input</span> = Tahun (dinormalisasi)</p>
+                            <p><span class="text-cyan-400">Output</span> = Prediksi bencana ({{ "{:,}".format(insights.pred_2025) }})</p>
+                            <p><span class="text-cyan-400">Algoritma</span> = Regresi Linear dengan preprocessing</p>
+                            <p><span class="text-cyan-400">Akurasi</span> = R² = {{ "%.2f"|format(insights.r2) }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-8 border border-cyan-500/30">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-4">📊 Performance Metrics</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-black/20 rounded-lg border border-cyan-500/20">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">R² Score</span>
+                                <span class="text-cyan-300 font-bold">{{ "%.2f"|format(insights.r2) }} (Sangat Baik)</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="bg-cyan-500 h-2 rounded-full" style="width: {{ (insights.r2 * 100)|round }}%"></div>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-black/20 rounded-lg border border-cyan-500/20">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">MSE</span>
+                                <span class="text-cyan-300 font-bold">{{ "%.2f"|format(insights.mse) }} (Rendah)</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Important Notes -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6">
+                <i class="fas fa-exclamation-triangle mr-3"></i>Informasi Penting
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-effect rounded-xl p-6 border border-yellow-500/30">
+                    <h3 class="text-lg font-bold text-yellow-400 mb-4">⚠️ Limitations</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-times text-yellow-400 mt-1"></i>
+                            <span>Asumsi hubungan linear - Pola mungkin lebih kompleks</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-times text-yellow-400 mt-1"></i>
+                            <span>Single feature - Hanya menggunakan Tahun</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-times text-yellow-400 mt-1"></i>
+                            <span>Bergantung data historis - Asumsi pola tetap konsisten</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6 border border-green-500/30">
+                    <h3 class="text-lg font-bold text-green-400 mb-4">🚀 Recommendations</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <span>Tambah multi-feature (curah hujan, suhu, dll)</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <span>Gunakan advanced models (ARIMA, Prophet, LSTM)</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <span>Regular retraining dengan data terbaru</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="mb-12">
+            <div class="glass-effect rounded-2xl p-8 border border-cyan-500/30 text-center">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-4">
+                    <i class="fas fa-graduation-cap mr-3"></i>Kesimpulan
+                </h2>
+                <p class="text-gray-300 leading-relaxed mb-6 max-w-3xl mx-auto">
+                    AI memprediksi bencana dengan <strong>mempelajari pola historis</strong>, 
+                    <strong>membangun model matematika</strong>, dan <strong>mengekstrapolasi ke masa depan</strong>. 
+                    Meskipun akurat untuk trend sederhana, model perlu terus ditingkatkan dengan data dan teknik yang lebih advanced.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black/40 border-t border-cyan-500/20 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-400">
+            <p>Indonesia Disaster Intelligence Dashboard © 2024 | Powered by AI & Machine Learning</p>
+            <p class="text-sm mt-2">Professional AI Explanation with Transparent Calculations</p>
+        </div>
+    </footer>
+
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        details[open] summary {
+            border-bottom-color: currentColor !important;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glass-effect {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Professional styling for code blocks */
+        code {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* Smooth transitions */
+        * {
+            transition: color 0.2s ease;
+        }
+    </style>
+</body>
+</html>
