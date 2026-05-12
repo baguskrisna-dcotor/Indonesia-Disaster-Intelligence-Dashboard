@@ -103,6 +103,7 @@ def analysis():
     bencana_dominan = metrics['bencana_dominan']
     pred_2025 = metrics['pred_2025']
     r2 = metrics['r2']
+    r2_percentage = max(0, round(r2 * 100))
     mse = metrics['mse']
 
     # Trend: compare 2010 and 2024
@@ -121,7 +122,8 @@ def analysis():
         'trend': trend,
         'r2': r2,
         'mse': mse,
-        'most_dangerous_year': int(most_dangerous_year)
+        'most_dangerous_year': int(most_dangerous_year),
+        'r2_percentage': r2_percentage
     }
 
     return render_template('analysis.html', insights=insights)

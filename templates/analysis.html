@@ -155,7 +155,12 @@
                             <div class="text-3xl font-bold text-green-400 mb-2">{{ "%.2f"|format(insights.r2) }}</div>
                             <p class="text-sm text-gray-300">R² Score</p>
                             <div class="mt-2 w-full bg-green-400/20 rounded-full h-2">
-                                <div class="bg-green-400 h-2 rounded-full" style="width: {{ (insights.r2 * 100)|round }}%"></div>
+              <div class="w-full bg-green-400/20 rounded-full h-2">
+    <div 
+        class="bg-green-400 h-2 rounded-full"
+        data-width="{{ insights.r2_percentage }}">
+    </div>
+</div>
                             </div>
                         </div>
                         <div class="text-center">
@@ -353,7 +358,11 @@
             </div>
         </section>
     </div>
-
+<script>
+    document.querySelectorAll('[data-width]').forEach(el => {
+        el.style.width = el.dataset.width + '%';
+    });
+</script>
     <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
 </body>
 </html>

@@ -146,12 +146,12 @@
     </div>
 
     <script>
-        // Make data available globally for dashboard.js
-        window.dashboardData = {{ data_json|safe }};
+        // Make data available globally for  dashboard.js
+         window.dashboardData = JSON.parse('{{ data_json | safe }}');
     </script>
 
     <script>
-        const data = {{ data_json|safe }};
+       const data = JSON.parse('{{ data_json | safe }}');
         let filteredData = [...data];
 
         // Populate filters
